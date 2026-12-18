@@ -1,12 +1,52 @@
-&lt;!DOCTYPE html&gt;
-&lt;html lang="es"&gt;
-&lt;head&gt;
-    &lt;meta charset="UTF-8"&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
-    &lt;title&gt;Intent Manager&lt;/title&gt;
-&lt;/head&gt;
-&lt;body&gt;
-    &lt;h1&gt;Abrir Gestor de Archivos&lt;/h1&gt;
-    &lt;a href="intent://#Intent;action=android.intent.action.VIEW;category=android.intent.category.DEFAULT;type=resource/folder;end"&gt;Abrir Archivos&lt;/a&gt;
-&lt;/body&gt;
-&lt;/html&gt;
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selector de Archivos</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 24px;
+            background: #121212;
+            color: #ffffff;
+        }
+        .btn {
+            padding: 12px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: #fff;
+            cursor: pointer;
+        }
+        #fileInput {
+            display: none;
+        }
+        #nombreArchivo {
+            margin-top: 16px;
+            color: #cbd5e1;
+        }
+    </style>
+</head>
+<body>
+    <h2>Abrir selector de archivos</h2>
+    <label for="fileInput" class="btn">Elegir archivo</label>
+    <input type="file" id="fileInput" multiple>
+    <p id="nombreArchivo">Ningún archivo seleccionado.</p>
+
+    <script>
+        const input = document.getElementById("fileInput");
+        const salida = document.getElementById("nombreArchivo");
+
+        input.addEventListener("change", () => {
+            if (input.files.length > 0) {
+                const nombres = Array.from(input.files).map(f => f.name).join(", ");
+                salida.textContent = "Seleccionado: " + nombres;
+            } else {
+                salida.textContent = "Ningún archivo seleccionado.";
+            }
+        });
+    </script>
+</body>
+</html>
