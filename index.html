@@ -1,18 +1,12 @@
-<!doctype html>
-<html lang="es">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Abrir Archivos</title>
-</head>
-<body>
-  <a id="abrir" href="intent:#Intent;action=android.intent.action.GET_CONTENT;type=*/*;end">
-    Abrir app de archivos
-  </a>
-
-  <script>
-    const intentUrl = "intent:#Intent;action=android.intent.action.GET_CONTENT;type=*/*;end";
-    window.location.href = intentUrl;
-  </script>
-</body>
-</html>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Intent Manager&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Abrir Gestor de Archivos&lt;/h1&gt;
+    &lt;a href="intent://#Intent;action=android.intent.action.VIEW;category=android.intent.category.DEFAULT;type=resource/folder;end"&gt;Abrir Archivos&lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;
